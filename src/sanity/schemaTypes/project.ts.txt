@@ -1,0 +1,54 @@
+import {defineField, defineType} from 'sanity'
+
+export const projectType = defineType({
+  name: 'project',
+  title: '3D Print Project',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'title',
+      title: 'Project Title',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'customId',
+      title: 'Project ID (e.g., TX-01)',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'category',
+      title: 'Category',
+      type: 'string',
+      options: {
+        list: ['Wearable', 'Miniature', 'Prop', 'Testing', 'Hardware'],
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'material',
+      title: 'Material (e.g., PETG, TPU, PEBA)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'machine',
+      title: 'Machine (e.g., Bambu P1S, Ender 3 V3 Plus)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'time',
+      title: 'Print Time (e.g., 14h 22m)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'image',
+      title: 'Project Image',
+      type: 'image',
+      options: {
+        hotspot: true, // Allows you to crop the image inside the dashboard
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+  ],
+})
